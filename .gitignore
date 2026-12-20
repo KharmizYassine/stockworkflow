@@ -1,0 +1,17 @@
+# Build
+target/
+
+# Secrets : JAMAIS versionnés
+.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db

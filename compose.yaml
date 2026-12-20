@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: stockflow-db
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql      # volume : les données survivent à l'arrêt des conteneurs
+    ports:
+      - "3307:3306"                     # 3307 côté PC pour ne pas entrer en conflit avec ton MySQL local (3306)
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: stockflow-app
+    depends_on:
+      db:
+        condition: service_healthy      # l'app démarre seulement quand MySQL est prêt
+    environment:
+      DB_HOST: db                       # "db" = nom du service, résolu par le réseau Docker
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:
