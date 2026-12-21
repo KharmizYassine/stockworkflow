@@ -52,4 +52,4 @@ Voir `kubernetes/README.md` (semaine 3).
 | PUT | /api/orders/{id}/cancel | annuler |
 ## Statut du projet
 
-Statut : En développement
+Statut : En validation
