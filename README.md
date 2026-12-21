@@ -50,3 +50,6 @@ Voir `kubernetes/README.md` (semaine 3).
 | GET/POST | /api/orders | lister / créer commandes |
 | PUT | /api/orders/{id}/receive | réceptionner (stock +) |
 | PUT | /api/orders/{id}/cancel | annuler |
+## Statut du projet
+
+Statut : En développement
