@@ -1,17 +1,25 @@
-# Build
+
+# Maven et Java
 target/
+*.class
 
-# Secrets : JAMAIS versionnés
-.env
-
-# IDE
+# Environnements de développement
 .idea/
 .vscode/
 *.iml
-.classpath
 .project
+.classpath
 .settings/
 
-# OS
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Fichiers système
 .DS_Store
 Thumbs.db
