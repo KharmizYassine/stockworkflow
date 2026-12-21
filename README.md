@@ -12,6 +12,46 @@ Projet final DevOps : Git, Docker, Kubernetes (Minikube).
 ## Modèle de données
 Supplier 1—N Product · Product 1—N StockMovement · Supplier 1—N PurchaseOrder N—1 Product
 
+## Prérequis techniques
+
+- Java JDK 21
+- Apache Maven
+- MySQL Server et MySQL Workbench
+- Git
+- Docker et Docker Compose
+- Minikube et kubectl
+
+## Installation du projet
+
+Cloner le dépôt GitHub :
+
+```bash
+git clone URL_DU_DEPOT
+cd stockflow
+```
+
+Vérifier les versions de Java et Maven :
+
+```bash
+java -version
+mvn -version
+```
+
+Compiler le projet :
+
+```bash
+mvn clean package
+```
+
+## Organisation des branches Git
+
+- `main` : version stable du projet.
+- `develop` : branche d'intégration.
+- `feature/*` : branches de fonctionnalités.
+
+Les modifications sont intégrées à travers des Pull Requests
+après vérification du code.
+
 ## 1. Lancer en local (MySQL Workbench)
 1. Démarre MySQL (celui de Workbench, port 3306).
 2. Définis le mot de passe de ton MySQL :
