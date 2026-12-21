@@ -50,3 +50,23 @@ Voir `kubernetes/README.md` (semaine 3).
 | GET/POST | /api/orders | lister / créer commandes |
 | PUT | /api/orders/{id}/receive | réceptionner (stock +) |
 | PUT | /api/orders/{id}/cancel | annuler |
+
+## 5. Organisation du dépôt Git
+
+Le projet StockFlow utilise une stratégie de branches :
+
+- `main` : version stable de l'application.
+- `develop` : branche d'intégration.
+- `feature/*` : branches dédiées aux fonctionnalités.
+
+Les modifications sont intégrées via des Pull Requests
+après vérification et revue du code.
+
+## 6. Prérequis techniques
+
+- Java JDK 21
+- Apache Maven
+- MySQL Server
+- Git
+- Docker et Docker Compose
+- Minikube et kubectl
