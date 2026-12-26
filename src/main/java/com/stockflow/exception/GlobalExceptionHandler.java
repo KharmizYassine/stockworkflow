@@ -1,6 +1,7 @@
 package com.stockflow.exception;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -14,7 +15,16 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    public record ApiError(LocalDateTime timestamp, int status, String message, Map<String, String> errors) { }
+    public record ApiError(LocalDateTime timestamp, int status, String message, Map<String, String> errors) {
+        public ApiError {
+            errors = errors == null ? null : Collections.unmodifiableMap(new LinkedHashMap<>(errors));
+        }
+
+        @Override
+        public Map<String, String> errors() {
+            return errors == null ? null : Collections.unmodifiableMap(errors);
+        }
+    }
 
     private ResponseEntity<ApiError> build(HttpStatus status, String message, Map<String, String> errors) {
         return ResponseEntity.status(status).body(new ApiError(LocalDateTime.now(), status.value(), message, errors));
