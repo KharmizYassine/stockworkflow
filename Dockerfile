@@ -11,7 +11,9 @@ RUN mvn -B -q package -DskipTests
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 # Ne pas lancer l'application en root
-RUN addgroup -S spring && adduser -S spring -G spring
+RUN apk upgrade --no-cache \
+    && addgroup -S spring \
+    && adduser -S spring -G spring
 COPY --from=build /app/target/*.jar app.jar
 USER spring
 EXPOSE 8080

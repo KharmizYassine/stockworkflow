@@ -70,3 +70,6 @@ après vérification et revue du code.
 - Git
 - Docker et Docker Compose
 - Minikube et kubectl
+## Statut du projet
+
+Statut : En intégration
