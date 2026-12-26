@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Configuration Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -31,22 +31,29 @@ jobs:
       - name: Tests JUnit
         run: mvn -B test
 
+      - name: Rapport SpotBugs complet
+        run: |
+          mvn -B com.github.spotbugs:spotbugs-maven-plugin:4.8.6.6:spotbugs
+          cp target/spotbugsXml.xml target/spotbugs-full.xml
+
       - name: Analyse de qualité SpotBugs
-        continue-on-error: true
-        run: mvn -B com.github.spotbugs:spotbugs-maven-plugin:4.8.6.6:check
+        run: mvn -B com.github.spotbugs:spotbugs-maven-plugin:4.8.6.6:check -Dspotbugs.excludeFilterFile=spotbugs-exclude.xml
 
       - name: Packaging
         run: mvn -B package -DskipTests
 
       - name: Publication des rapports de tests
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: rapports-tests
-          path: target/surefire-reports/
+          path: |
+            target/surefire-reports/
+            target/spotbugs-full.xml
+            spotbugs-exclude.xml
 
       - name: Publication du JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: stockflow-jar
           path: target/*.jar
@@ -57,7 +64,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Construction de l'image Docker
         run: docker build -t stockflow:ci .
@@ -81,10 +88,10 @@ jobs:
       packages: write
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Connexion GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
