@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Spring DI: constructor-injected singleton services must preserve shared identity.
+         Only the exact reported fields and constructor warnings are excluded. -->
+    <Match>
+        <Class name="com.stockflow.controller.ProductController"/>
+        <Method name="&lt;init&gt;"/>
+        <Field name="service"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.controller.SupplierController"/>
+        <Method name="&lt;init&gt;"/>
+        <Field name="service"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.service.ProductService"/>
+        <Method name="&lt;init&gt;"/>
+        <Field name="supplierService"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.service.PurchaseOrderService"/>
+        <Method name="&lt;init&gt;"/>
+        <Field name="supplierService"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.service.PurchaseOrderService"/>
+        <Method name="&lt;init&gt;"/>
+        <Field name="productService"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.service.StockMovementService"/>
+        <Method name="&lt;init&gt;"/>
+        <Field name="productService"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <!-- JPA: association getters/setters intentionally preserve managed entity identity.
+         Copying associated entities would break persistence and relationship semantics.
+         Only the four reviewed association fields and their specific accessors are excluded. -->
+    <Match>
+        <Class name="com.stockflow.model.Product"/>
+        <Method name="getSupplier"/>
+        <Field name="supplier"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.model.Product"/>
+        <Method name="setSupplier"/>
+        <Field name="supplier"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.model.PurchaseOrder"/>
+        <Method name="getSupplier"/>
+        <Field name="supplier"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.model.PurchaseOrder"/>
+        <Method name="setSupplier"/>
+        <Field name="supplier"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.model.PurchaseOrder"/>
+        <Method name="getProduct"/>
+        <Field name="product"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.model.PurchaseOrder"/>
+        <Method name="setProduct"/>
+        <Field name="product"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.model.StockMovement"/>
+        <Method name="getProduct"/>
+        <Field name="product"/>
+        <Bug pattern="EI_EXPOSE_REP"/>
+    </Match>
+    <Match>
+        <Class name="com.stockflow.model.StockMovement"/>
+        <Method name="setProduct"/>
+        <Field name="product"/>
+        <Bug pattern="EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>
