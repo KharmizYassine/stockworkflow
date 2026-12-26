@@ -9,6 +9,8 @@ RUN mvn -B -q package -DskipTests
 
 # ---------- Étape 2 : EXÉCUTION (image légère avec JRE seulement) ----------
 FROM eclipse-temurin:21-jre-alpine
+LABEL org.opencontainers.image.source="https://github.com/KharmizYassine/stockworkflow"
+
 WORKDIR /app
 # Ne pas lancer l'application en root
 RUN apk upgrade --no-cache \
