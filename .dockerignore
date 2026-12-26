@@ -7,3 +7,5 @@ target/
 *.iml
 README.md
 kubernetes/
+
+kubernetes/secret.yaml
