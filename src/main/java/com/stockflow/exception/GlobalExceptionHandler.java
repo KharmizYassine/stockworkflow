@@ -14,7 +14,16 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    public record ApiError(LocalDateTime timestamp, int status, String message, Map<String, String> errors) { }
+    public record ApiError(LocalDateTime timestamp, int status, String message, Map<String, String> errors) {
+        public ApiError {
+            errors = errors == null ? null : new LinkedHashMap<>(errors);
+        }
+
+        @Override
+        public Map<String, String> errors() {
+            return errors == null ? null : new LinkedHashMap<>(errors);
+        }
+    }
 
     private ResponseEntity<ApiError> build(HttpStatus status, String message, Map<String, String> errors) {
         return ResponseEntity.status(status).body(new ApiError(LocalDateTime.now(), status.value(), message, errors));
