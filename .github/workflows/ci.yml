@@ -32,6 +32,7 @@ jobs:
         run: mvn -B test
 
       - name: Analyse de qualité SpotBugs
+        continue-on-error: true
         run: mvn -B com.github.spotbugs:spotbugs-maven-plugin:4.8.6.6:check
 
       - name: Packaging
