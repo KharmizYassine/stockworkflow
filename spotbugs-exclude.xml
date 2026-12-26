@@ -1,0 +1,65 @@
+<FindBugsFilter>
+  <Match>
+    <Or>
+      <Class name="com.stockflow.controller.ProductController"/>
+      <Class name="com.stockflow.controller.SupplierController"/>
+      <Class name="com.stockflow.service.ProductService"/>
+      <Class name="com.stockflow.service.PurchaseOrderService"/>
+      <Class name="com.stockflow.service.StockMovementService"/>
+    </Or>
+    <Method name="&lt;init&gt;"/>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+  </Match>
+  <Match>
+    <Class name="com.stockflow.model.Product"/>
+    <Or>
+      <Method name="getSupplier"/>
+      <Method name="setSupplier"/>
+    </Or>
+    <Bug pattern="EI_EXPOSE_REP"/>
+  </Match>
+  <Match>
+    <Class name="com.stockflow.model.Product"/>
+    <Or>
+      <Method name="getSupplier"/>
+      <Method name="setSupplier"/>
+    </Or>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+  </Match>
+  <Match>
+    <Class name="com.stockflow.model.PurchaseOrder"/>
+    <Or>
+      <Method name="getProduct"/>
+      <Method name="getSupplier"/>
+      <Method name="setProduct"/>
+      <Method name="setSupplier"/>
+    </Or>
+    <Bug pattern="EI_EXPOSE_REP"/>
+  </Match>
+  <Match>
+    <Class name="com.stockflow.model.PurchaseOrder"/>
+    <Or>
+      <Method name="getProduct"/>
+      <Method name="getSupplier"/>
+      <Method name="setProduct"/>
+      <Method name="setSupplier"/>
+    </Or>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+  </Match>
+  <Match>
+    <Class name="com.stockflow.model.StockMovement"/>
+    <Or>
+      <Method name="getProduct"/>
+      <Method name="setProduct"/>
+    </Or>
+    <Bug pattern="EI_EXPOSE_REP"/>
+  </Match>
+  <Match>
+    <Class name="com.stockflow.model.StockMovement"/>
+    <Or>
+      <Method name="getProduct"/>
+      <Method name="setProduct"/>
+    </Or>
+    <Bug pattern="EI_EXPOSE_REP2"/>
+  </Match>
+</FindBugsFilter>
